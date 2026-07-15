@@ -1,28 +1,53 @@
-<title>Uzmasdan Chiz - Aqlli Bolalar</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/@phosphor-icons/web"></script>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
-
-<style>
-    body { font-family: 'Nunito', sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; background-color: #f0f9ff; overflow: hidden; }
-    #game-canvas { display: block; width: 100%; height: 100%; background-color: #ffffff; border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
-    .screen { display: none; width: 100%; height: 100%; flex-direction: column; }
-    .screen.active { display: flex; }
-    .btn-kid { transition: all 0.2s ease; box-shadow: 0 6px 0 rgba(0,0,0,0.15); }
-    .btn-kid:active { transform: translateY(6px); box-shadow: 0 0px 0 rgba(0,0,0,0.15); }
-    @keyframes bounce-in { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    .animate-bounce-in { animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-</style>
-
-
-<!-- Service Worker -->
-<script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW xatolik:', err));
-        });
-    }
-</script>
-
-<!-- Kirish va O'yin tarkibi shu yerda... (oldingi kodning to'liq versiyasi) -->
-<!-- (Kodning katta qismini o'zingizda mavjud bo'lgan to'liq versiya bilan to'ldiring) -->
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Uzmasdan Chiz - Aqlli Bolalar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; background-color: #f0f9ff; overflow: hidden; }
+        #game-canvas { display: block; width: 100%; height: 100%; background-color: #ffffff; border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
+        @keyframes bounce-in { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .animate-bounce-in { animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        .btn-kid { transition: all 0.2s ease; box-shadow: 0 6px 0 rgba(0,0,0,0.15); }
+        .btn-kid:active { transform: translateY(6px); box-shadow: 0 0px 0 rgba(0,0,0,0.15); }
+        .screen { display: none; width: 100%; height: 100%; flex-direction: column; }
+        .screen.active { display: flex; }
+    </style>
+</head>
+<body class="h-screen w-screen bg-gradient-to-br from-sky-100 to-purple-100">
+    <div id="welcome-screen" class="screen active items-center justify-center p-6 text-center">
+        <div class="max-w-xl bg-white p-8 rounded-[3rem] shadow-2xl animate-bounce-in">
+            <h1 class="text-4xl font-black text-gray-800 mb-4">Xush Kelibsiz!</h1>
+            <p class="text-xl text-sky-700 font-bold mb-6">Aziz bolajon, bu ilova bilimli va zukko Hasanboy va Husanboy uchun tayyorlandi.</p>
+            <button onclick="enterMenu()" class="btn-kid bg-sky-500 text-white text-2xl font-black py-4 px-12 rounded-full">BOSHLASH</button>
+        </div>
+    </div>
+    <div id="menu-screen" class="screen items-center justify-center p-6">
+        <h1 class="text-4xl font-black text-gray-800 mb-8">Uzmasdan Chiz</h1>
+        <div class="flex gap-4 mb-8">
+            <div class="text-center font-black text-blue-600">HASANBOY</div>
+            <div class="text-center font-black text-green-600">HUSANBOY</div>
+        </div>
+        <div class="flex flex-col gap-4 w-full max-w-sm">
+            <button onclick="startGame('EASY')" class="btn-kid bg-white text-green-500 p-4 rounded-3xl font-black">Oson (3x3)</button>
+            <button onclick="startGame('MEDIUM')" class="btn-kid bg-white text-orange-500 p-4 rounded-3xl font-black">O'rtacha (3x4)</button>
+            <button onclick="startGame('HARD')" class="btn-kid bg-white text-rose-500 p-4 rounded-3xl font-black">Qiyin (4x4)</button>
+        </div>
+    </div>
+    <div id="game-screen" class="screen bg-white p-4">
+        <button onclick="showMenu()" class="p-4 bg-gray-100 rounded-xl mb-4 font-bold">Orqaga</button>
+        <canvas id="game-canvas"></canvas>
+    </div>
+    <script>
+        function enterMenu() { document.getElementById('welcome-screen').classList.remove('active'); document.getElementById('menu-screen').classList.add('active'); }
+        function showMenu() { document.getElementById('game-screen').classList.remove('active'); document.getElementById('menu-screen').classList.add('active'); }
+        function startGame(d) { document.getElementById('menu-screen').classList.remove('active'); document.getElementById('game-screen').classList.add('active'); initGame(); }
+        function initGame() { const canvas = document.getElementById('game-canvas'); const ctx = canvas.getContext('2d'); canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; /* O'yin mantig'i shu yerda */ }
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
+    </script>
+</body>
+</html>
